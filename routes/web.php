@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function ()#samo za logirane
 
     Route::get('/knjige/{knjiga}', [KnjigaController::class, 'show'])->name('knjige.show');
 
+    Route::get('/primjerci', [PrimjerakController::class, 'index'])->name('primjerci.index');
     Route::get('/knjige/{knjiga}/primjerci/create', [PrimjerakController::class, 'create'])->name('primjerci.create');
     Route::post('/knjige/{knjiga}', [PrimjerakController::class, 'store'])->name('primjerci.store');
     Route::get('/primjerci/{primjerak}/edit', [PrimjerakController::class, 'edit'])->name('primjerci.edit');
@@ -44,6 +45,7 @@ Route::middleware('auth')->group(function ()#samo za logirane
     Route::patch('/posudbe/{posudba}/povrat', [PosudbaController::class, 'povrat'])->name('posudbe.povrat');#kada želimo promijeniti 1 atribut
     Route::get('/posudbe/povijest', [PosudbaController::class, 'povijest'])->name('posudbe.povijest');
     Route::get('/posudbe/zakasnjele', [PosudbaController::class, 'zakasnjele'])->name('posudbe.zakasnjele');
+    Route::delete('/posudbe/{posudba}', [PosudbaController::class, 'destroy'])->name('posudbe.destroy');
 });
 
 

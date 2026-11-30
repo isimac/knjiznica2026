@@ -10,11 +10,23 @@ use Illuminate\Validation\Rule;
 
 class KnjigaController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $pretraga = $request->input('pretraga');
+        $knjige = Knjiga::query();#posprema se tablica na kojoj se izvršava upit
+        if($pretraga)
+            {
+                $knjige->where(function ($upit) use ($pretraga)#nadograđivanje upita
+                {
+                    $upit->where('naslov', 'like', '%'.$pretraga.'%')
+                        ->orWhere('autor', 'like', '%'.$pretraga.'%')
+                        ->orWhere('isbn', 'like', '%'.$pretraga.'%');
+                });
+            }
+        $knjige = $knjige->withCount('primjerak')->get(); 
         #$knjige = Knjiga::orderBy('naslov')->get();#da želimo descending napisali bi orderBy('naslov', 'desc')
         #da nismo stavili use App\Models\Knjiga morali bi raditi $knjige = App\Models\Knjiga::orderBy....
-        $knjige = Knjiga::withCount('primjerak')->orderBy('naslov')->get();#izvlačimo i broj primjeraka; withCount stvara dodatni atribut (ne u bazi već lokalno) koji se zove primjerak_count
+        #$knjige = Knjiga::withCount('primjerak')->orderBy('naslov')->get();#izvlačimo i broj primjeraka; withCount stvara dodatni atribut (ne u bazi već lokalno) koji se zove primjerak_count
         return view('knjige.index', ['knjige' => $knjige]);#resources/views/knjige/index.blade.php; laravel koristi točkastu notaciju
     }
 

@@ -25,4 +25,10 @@ class Posudba extends Model
     {
         return $this->belongsTo(Clan::class, 'clan_id');
     }
+
+    #ovo je lakše raditi u modelu jer je statički izračun
+    public function iznosZakasnine()
+    {
+        return $this->brojDanaKasnjenja*0.5;
+    }
 }

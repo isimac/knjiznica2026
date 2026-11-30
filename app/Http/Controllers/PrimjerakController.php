@@ -11,6 +11,16 @@ use Illuminate\Http\RedirectResponse;
 
 class PrimjerakController extends Controller
 {
+    public function index():View
+    {
+        $primjerci= Primjerak::with('knjiga')->withExists(['posudba as posuden' => function ($upit)#withExists vraća true ili false, "postoji li barem jedna posudba koja nije vraćena i to što dobiješ spremi u posuđen, prolazi kroz svaki primjerak"
+        {
+            $upit->whereNull('datumPovrata');
+
+        }])->orderBy('inventarniBroj')->get();
+        #$primjerci= Primjerak::with('knjiga')->orderBy('inventarniBroj')->get();
+        return view('primjerci.index', compact('primjerci'));
+    }
     public function create(Knjiga $knjiga): View
     {   
         return view('primjerci.create', ['knjiga' => $knjiga]);
@@ -47,10 +57,11 @@ class PrimjerakController extends Controller
     }
 
     public function destroy(Primjerak $primjerak): RedirectResponse
-    {
-        if($primjerak->posudba()->exists())
+    {#$primjerak->posudba()->whereNull('datumPovrata')->exists()
+        if(primjerak->posudba()->exists())#$)onda ne možemo obrisati primjerke koji su ikada imali posudbu
             {
                 return redirect()->route('knjige.show', $primjerak->knjiga_id);
+                #return back()->with('greska','Primjerak je trenutno posuđen!');
             }
         $primjerak->delete();
         return redirect()->route('knjige.show', $primjerak->knjiga_id)->with('obrisan','Primjerak je uspješno obrisan');

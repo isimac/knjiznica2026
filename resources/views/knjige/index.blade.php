@@ -14,6 +14,7 @@
 <body>
     <h1>Informacijski sustav knjižnice</h1>
     <p><a href="{{route('clanovi.index')}}">Popis članova</a></p>
+    <p><a href="{{route('posudbe.index')}}">Popis aktivnih posudbi</a></p>
     <p><a href="{{route('knjige.create')}}">Dodaj novu knjigu</a></p>
 
     @if(session('uspjeh'))<!-- da nam se ispiše poruka kada je nova knjiga spremljena-->
@@ -23,6 +24,11 @@
     @if(session('greska'))
         <p>{{session('greska')}}</p>
     @endif
+    <form action="{{route('knjige.index')}}" method="get"><!--koristimo get jer se radi o dohvatu podataka a ne o izmjeni podataka u bazi-->
+        <input type="text" name="pretraga" value="{{request('pretraga')}}" placeholder="Unesite naslov, autora ili ISBN"><!-- request radi kao na foru old ali tada uzima iz url-a, prikladniji je izbor jer se old koristi za unos i editiranje podataka-->
+        <button type="submit">Pretraži</button>
+        <a href="{{route('knjige.index')}}">Reset filtera</a>
+    </form>
     <h3><strong>Popis knjiga</strong></h3>
     @if($knjige->isEmpty())
         <p>U knjižnici nema knjiga</p>

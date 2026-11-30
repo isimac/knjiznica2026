@@ -31,6 +31,8 @@
                 <th>Datum povrata</th>
                 <th>Status</th>
                 <th>Akcije</th>
+                <th>Iznos zakasnine</th>
+                <th>Brisanje</th>
             </tr>
         </thead>
         <tbody>
@@ -54,6 +56,14 @@
                     @method('PATCH')
                     <button type="submit">Povrat knjige</button>
                 </form></td>
+                <td>{{number_format($posudba->iznosZakasnine(),2,',','.')}} €</td><!-- number format prikazuje brojeve u željenom formatu, ima 4 argumenta-->
+                <td>
+                    <form action="{{route('posudbe.destroy', $posudba)}}" method="post">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" onsubmit="return confirm('Želite li obrisati knjigu?');">Obriši</button>
+                    </form>
+                </td>
             </tr>
             @empty
             <tr>
@@ -62,6 +72,8 @@
             @endforelse
         </tbody>
     </table>
+    <br>
+    <a href="{{route('posudbe.povijest')}}">Povijest posudbi</a>
     <br>
     <a href="{{route('knjige.index')}}">Povratak na popis knjiga</a>
 </body>
