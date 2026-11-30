@@ -29,6 +29,8 @@
     <br>
     <a href="{{route('knjige.index')}}">Povratak na popis knjiga</a>
    <br>
+   <a href="{{route('posudbe.povijest')}}">Idi na povijest posudbi</a>
+   <br>
 
     <table border="1">
         <tr>
@@ -38,6 +40,7 @@
             <th>Inventarni broj</th>
             <th>Datum posudbe</th>
             <th>Datum povrata</th>
+            <th>Zakasnina</th>
             <th>Status</th>
             <th>Akcije</th>
         </tr>
@@ -50,6 +53,7 @@
             <td>{{$posudba->primjerak->inventarniBroj}}</td>
             <td>{{$posudba->datumPosudbe->format('d.m.Y')}}</td>
             <td>{{$posudba->datumPovrata?->format('d.m.Y') ?? 'Knjiga jos nije vracena'}}</td>
+            <td>{{number_format($posudba->iznosZakasnine(),2,',','.')}} € </td>
             <td>
                 @if($posudba->datumPosudbe->copy()->addDays(30)<today())
                     <strong style="color:red;">Kasni <strong>

@@ -138,5 +138,12 @@ class PosudbaController extends Controller
             return view('posudbe.zakasnjele', ['posudbe' =>$posudbe]);
     }
 
+    public function povijest () {
+        $posudbe=Posudba::with(['clan', 'primjerak.knjiga'])
+        ->whereNotNull('datumPovrata')
+        ->orderByDesc('datumPovrata')
+        ->get();
 
+        return view('posudbe.povijest', ['posudbe'=>$posudbe]);
+    }
 }

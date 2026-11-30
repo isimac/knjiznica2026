@@ -14,7 +14,17 @@ class PrimjerakController extends Controller
     
     public function index(): View
     {
-        $primjerci = Primjerak::with('knjiga')->orderBy('inventarniBroj')->get();
+        $primjerci=Primjerak::with('knjiga')                    //daj primjerke i povuci za svaki primjerak njegovu knjigu (EAGER LOADING)
+        ->withExists(['posudba as posuden'=> function ($upit)   //withExists - postoji li povezani zapis, vraca true ili false
+        {                                                       //ovaj array: posudba je relacija, posuden je alias
+            $upit->whereNull('datumPovrata');                   //datumPovrata prazan znaci posudba je aktivna, povijest ne ulazi u ovaj query
+        }
+        ])
+        ->orderBy('inventarniBroj')                             //ovo je klasik dalje
+        ->get();
+
+        //Ovo je stari get primjeraka, imamo ovaj novi gori di dodaje odma jel posuden ili ne 
+            //$primjerci = Primjerak::with('knjiga')->orderBy('inventarniBroj')->get(); 
 
         return view('primjerci.index', compact('primjerci'));
     }
@@ -71,10 +81,12 @@ class PrimjerakController extends Controller
     public function destroy(Primjerak $primjerak): RedirectResponse
     {
        //ovo je priprema za kasnije; posudbe još nemamo;
-        if ($primjerak->posudbe()->exists()) {
+        if ($primjerak->posudba()
+            ->whereNull('datumPovrata')
+            ->exists()) {
             return back()->with('greska','Primjerak nije moguće obrisati jer ima evidentirane posudbe.'
             );
-        }
+        }   //DORADITI OVO BRISANJE (SOFT DELETE?)
 
         $primjerak->delete();
 

@@ -18,6 +18,8 @@
     <br>
     <a href="{{route('posudbe.index')}}">Upravljanje posudbama</a>
     <br>
+    <a href="{{route('primjerci.index')}}">Prikaz po primjercima</a>
+    <br>
     <a href="{{route('knjige.create')}}">Dodaj novu knjigu</a>
     <br>
     @if(session('uspjeh'))
@@ -27,6 +29,13 @@
     @if(session('greska'))
         {{session('greska')}}
     @endif
+
+    <h3><strong>Pretrazi</strong></h3>
+    <form method="get" action="{{route('knjige.index')}}">
+        <input type="text" name="pretraga" value="{{request('pretraga')}}" placeholder="Unesite naslov, autora ili ISBN broj"></input>
+        <button type="submit">Pretrazi</button>
+    </form>
+    <a href="{{route('knjige.index')}}">Reset filtera</a>
 
     <h3><strong>Popis knjiga</strong></h3>
 

@@ -17,7 +17,7 @@
         @csrf
     @method('PUT')
 
-    <label> Inventarni broj:>/label>
+    <label> Inventarni broj:</label>
 
     <input type="text" name="inventarniBroj" value="{{ old('inventarniBroj', $primjerak->inventarniBroj) }}" required>
 

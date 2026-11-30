@@ -23,6 +23,7 @@
             <th>ID</th>
             <th>Inventarni broj</th>
             <th>Knjiga</th>
+            <th>Dostupnost</th>
             <th>Akcije</th>
         </tr>
     </thead>
@@ -35,6 +36,14 @@
                 <td>{{ $primjerak->inventarniBroj }}</td>
 
                 <td>{{ $primjerak->knjiga->naslov }}</td>
+
+                <td>
+                    @if($primjerak->posuden)
+                    <p style="color:red"><strong>Posuden</strong></p>
+                    @else
+                    <p style="color:green""><strong>Dostupan</strong></p>
+                    @endif
+                </td>
 
                 <td>
                     <a href="{{ route('primjerci.show', $primjerak) }}">
