@@ -25,4 +25,9 @@ class Posudba extends Model
     {
         return $this->belongsTo(Primjerak::class, 'primjerak_id');
     }
+
+    public function iznosZakasnine()
+    {
+        return $this->brojDanaKasnjenja*0.50;
+    }
 }

@@ -24,6 +24,7 @@
             <th>Inventarni broj</th>
             <th>Knjiga</th>
             <th>Akcije</th>
+            <th>Dostupnost</th>
         </tr>
     </thead>
 
@@ -53,6 +54,13 @@
 
                         <button type="submit">Obriši</button>
                     </form>
+                </td>
+                <td>
+                    @if($primjerak->posuden)
+                        Posuđen
+                    @else   
+                        Dostupan
+                    @endif
                 </td>
             </tr>
         @empty

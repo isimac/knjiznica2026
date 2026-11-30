@@ -37,7 +37,9 @@
                 <th>Datum posudbe</th>
                 <th>Datum povrata</th> 
                 <th>Status</th>
-                <th>Akcije</th>   
+                <th>Akcije</th> 
+                <th>Zakasnina</th> 
+                <th>Brisanje</th>  
             </tr>
         <tbody>
             @forelse ($posudbe as $posudba)
@@ -66,6 +68,18 @@
                     <button type="submit">Povrat knjige</button>
                     </form>
                 </td>
+                <td>
+                    {{number_format($posudba->iznosZakasnine(),2, ',','.')}} €
+                </td>
+                <td>
+                    <form method="POST" action="{{route('posudbe.destroy', $posudba)}}">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" onclick="return confirm('Želite li obrisati posudbu?')">
+                            Obriši
+                        </button>
+                    </form>
+                </td>
             </tr>
             @empty
             <tr>
@@ -75,6 +89,8 @@
         </tbody>    
     </table>
 
+    <br>
+    <a href="{{route('posudbe.povijest')}}">Povijest posudbi</a>
     <br>
     <a href="{{route('knjige.index')}}">Povratak na popis knjiga</a>
     

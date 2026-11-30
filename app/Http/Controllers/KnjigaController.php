@@ -10,12 +10,26 @@ use Illuminate\Validation\Rule;
 
 class KnjigaController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+
+        $pretraga=$request->input('pretraga');
+        $knjige=Knjiga::query(); //Eloquent query builder
+        if ($pretraga)
+            {
+                $knjige->where(function ($upit) use ($pretraga)
+                {
+                    $upit->where('naslov', 'like', '%'.$pretraga.'%')
+                         ->orWhere('autor', 'like', '%'.$pretraga.'%')
+                         ->orWhere('isbn', 'like', '%'.$pretraga.'%');
+                });
+            }
+        $knjige=$knjige->withCount('primjerak')->get();
+
         //$knjige=Knjiga::orderBy('naslov')->get();
         //SELECT * FROM knjiga ORDER BY naslov ASC;
 
-        $knjige=Knjiga::withCount('primjerak')->orderBy('naslov')->get();
+        //$knjige=Knjiga::withCount('primjerak')->orderBy('naslov')->get();
         //stvorit će se dodatni atribut (ne u bazi) koji se zove primjerak_count
 
         return view('knjige.index', ['knjige'=>$knjige]);

@@ -24,6 +24,12 @@
         {{session('greska')}}
     @endif
 
+    <form method="GET" action="{{route('knjige.index')}}">
+        <input type="text" name="pretraga" value="{{request('pretraga')}}" placeholder="Unesite naslov, autora ili ISBN">
+        <button type="submit">Pretraži</button>
+        <a href="{{route('knjige.index')}}">Reset filtera</a>
+    </form>
+
     <h3><strong>Popis knjiga</strong></h3>
 
     @if($knjige->isEmpty())

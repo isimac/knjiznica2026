@@ -14,7 +14,15 @@ class PrimjerakController extends Controller
     
     public function index(): View
     {
-        $primjerci = Primjerak::with('knjiga')->orderBy('inventarniBroj')->get();
+
+        $primjerci=Primjerak::with('knjiga')->withExists(['posudba as posuden' => function ($upit)
+        {
+            $upit->whereNull('datumPovrata');
+        }])
+            ->orderBy('inventarniBroj')
+            ->get();
+
+        //$primjerci = Primjerak::with('knjiga')->orderBy('inventarniBroj')->get();
 
         return view('primjerci.index', compact('primjerci'));
     }
@@ -71,8 +79,13 @@ class PrimjerakController extends Controller
     public function destroy(Primjerak $primjerak): RedirectResponse
     {
        //ovo je priprema za kasnije; posudbe još nemamo;
-        if ($primjerak->posudbe()->exists()) {
+       /* if ($primjerak->posudba()->exists()) {
             return back()->with('greska','Primjerak nije moguće obrisati jer ima evidentirane posudbe.'
+            );
+        }*/
+
+        if ($primjerak->posudba()->whereNull('datumPovrata')->exists()) {
+            return back()->with('greska','Primjerak je trenutno posuđen.'
             );
         }
 

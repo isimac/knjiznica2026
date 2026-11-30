@@ -86,8 +86,12 @@ Route::patch('/posudbe/{posudba}/povrat', [PosudbaController::class, 'povrat'])
 Route::get('/posudbe/zakasnjele', [PosudbaController::class, 'zakasnjele'])
             ->name('posudbe.zakasnjele');
 
-Route::get('/posudbe/povijest', [PosudbeController::class, 'povijest'])
+Route::get('/posudbe/povijest', [PosudbaController::class, 'povijest'])
             ->name('posudbe.povijest');
+
+Route::delete('/posudbe/{posudba}', [PosudbaController::class, 'destroy'])
+            ->name('posudbe.destroy');
+
 });
 
 Route::middleware('guest')->group(function()

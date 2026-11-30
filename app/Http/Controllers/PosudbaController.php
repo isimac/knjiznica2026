@@ -125,4 +125,21 @@ class PosudbaController extends Controller
 
             return view('posudbe.zakasnjele', ['posudbe'=>$posudbe]);
     }
+
+    public function povijest(): View
+    {
+        $posudbe=Posudba::with(['clan', 'primjerak.knjiga'])
+            ->whereNotNull('datumPovrata')
+            ->orderByDesc('datumPovrata')
+            ->get();
+
+        return view('posudbe.povijest', ['posudbe'=>$posudbe]);
+    }
+
+    public function destroy(Posudba $posudba): RedirectResponse
+    {
+        $posudba->delete();
+
+        return back()->with('uspjeh', 'Posudba je uspješno obrisana.');
+    }
 }
