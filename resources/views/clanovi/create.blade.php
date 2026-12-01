@@ -25,11 +25,11 @@
     <p>{{ $message }}</p> @enderror
 
     <br><br>
-
+    {{--
     <label for="clanskiBroj">Članski broj</label>
     <input type="text" id="clanskiBroj" name="clanskiBroj" value="{{ old('clanskiBroj') }}" required>
     @error('clanskiBroj') 
-    <p>{{ $message }}</p> @enderror
+    <p>{{ $message }}</p> @enderror--}}
 
     <br><br>
 

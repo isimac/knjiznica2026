@@ -57,6 +57,19 @@ class PosudbaController extends Controller
             
                 $datumPosudbe=today();
 
+                //provjera koliko čitač ima posudbi
+                $clan=Clan::whereKey($podaci['clan_id'])
+                    ->lockForUpdate()->firstOrFail();
+
+                $brojPosudbi=$clan->posudba()->whereNull('datumPovrata')->count();
+
+                if ($brojPosudbi>=3)
+                    {
+                        throw ValidationException::withMessages([
+                            'clan_id'=>'Član već ima tri posuđene knjige'
+                        ]);
+                    }
+
                Posudba::create([
                 'clan_id'=>$podaci['clan_id'],
                 'primjerak_id'=>$podaci['primjerak_id'],

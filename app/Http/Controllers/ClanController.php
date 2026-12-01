@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\DB;
 
 class ClanController extends Controller
 {
@@ -31,11 +32,17 @@ class ClanController extends Controller
             'ime' => ['required', 'string', 'max:255'],
             'prezime' => ['required', 'string', 'max:255'],
             'brojMobitela' => ['required', 'string', 'max:30'],
-            'clanskiBroj' => ['required', 'string', 'max:255', Rule::unique('clan', 'clanskiBroj')],
+           // 'clanskiBroj' => ['required', 'string', 'max:255', Rule::unique('clan', 'clanskiBroj')],
             'email' => ['nullable', 'email', 'max:255'],
         ]);
 
-        Clan::create($podaci);
+        //Clan::create($podaci);
+        DB::transaction(function () use ($podaci)
+        {
+            $clan=Clan::create($podaci);
+            $clan->clanskiBroj=$clan->id."/".date('Y'); //5/2026
+            $clan->save();
+        });
 
         return redirect()->route('clanovi.index')->with('uspjeh', 'Novi član uspješno je evidentiran.');
     }

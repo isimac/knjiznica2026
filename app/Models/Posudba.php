@@ -30,4 +30,10 @@ class Posudba extends Model
     {
         return $this->brojDanaKasnjenja*0.50;
     }
+
+    public function rokPovrata()
+    {
+        return $this->datumPosudbe->copy()->addDays(30);
+    }
+        
 }

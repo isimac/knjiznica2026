@@ -40,6 +40,7 @@
                 <th>Akcije</th> 
                 <th>Zakasnina</th> 
                 <th>Brisanje</th>  
+                <th>Rok povrata</th>
             </tr>
         <tbody>
             @forelse ($posudbe as $posudba)
@@ -80,10 +81,13 @@
                         </button>
                     </form>
                 </td>
+                <td>
+                    {{$posudba->rokPovrata()->format('d.m.Y')}}
+                </td>
             </tr>
             @empty
             <tr>
-                <td colspan="7">Nema posudbi.</td>
+                <td colspan="11">Nema posudbi.</td>
             </tr>
             @endforelse
         </tbody>    

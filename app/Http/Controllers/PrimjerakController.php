@@ -84,10 +84,15 @@ class PrimjerakController extends Controller
             );
         }*/
 
+                /*
         if ($primjerak->posudba()->whereNull('datumPovrata')->exists()) {
             return back()->with('greska','Primjerak je trenutno posuđen.'
             );
-        }
+        }*/
+
+            if ($primjerak->posudba()->exists()) {
+            return back()->with('greska','Primjerak ima evidentirane posudbe.');
+            }
 
         $primjerak->delete();
 

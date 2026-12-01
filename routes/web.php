@@ -6,6 +6,7 @@ use App\Http\Controllers\PrimjerakController;
 use App\Http\Controllers\ClanController;
 use App\Http\Controllers\PosudbaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\StatistikaController;
 
 Route::middleware('auth')->group(function ()
 {
@@ -91,6 +92,9 @@ Route::get('/posudbe/povijest', [PosudbaController::class, 'povijest'])
 
 Route::delete('/posudbe/{posudba}', [PosudbaController::class, 'destroy'])
             ->name('posudbe.destroy');
+
+Route::get('/statistika', [StatistikaController::class, 'index'])
+        ->name('statistika');
 
 });
 
