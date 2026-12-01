@@ -53,7 +53,16 @@ class PosudbaController extends Controller
                     throw ValidationException::withMessages(['primjerak_id'=>'Odabrani primjerak je već posuđen!']);
                 }
             $datumPosudbe = today();#now()->startOfDay();#now->ispisuje današnji datum i trenutni vrijeme, startofday->stavlja na 00:00:00, endOfDay bi stavio na 23:59:59
-            
+            #provjera koliko član ima posudbi
+            $clan=Clan::whereKey($podaci['clan_id'])
+                    ->lockForUpdate()->firstOrFail();#pronalazimo člana preko primarnog ključa; zaključava se ta n-torka u tablici; firstOrFail izvršava upit -> ako član postoji, vrati člana, ako ne postoji, vrati iznimku 
+            $brojPosudbi= $clan->posudba()->whereNull('datumPovrata')->count();#da izvučemo koliko posudbi član ima da nije još vratio, tj. njegove aktivne posudbe
+
+            if($brojPosudbi >= 3)
+                {
+                    throw ValidationException::withMessages(['clan_id'=>'Član ima 3 posuđene knjige']);
+                }
+
             Posudba::create([
                 'clan_id' => $podaci['clan_id'],
                 'primjerak_id' => $podaci['primjerak_id'],

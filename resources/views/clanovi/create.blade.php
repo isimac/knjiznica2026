@@ -16,8 +16,8 @@
         <br>
         Email: <input type="email" name="email" value="{{old('email')}}">
         <br>
-        Članski broj: <input type="text" name="clanskiBroj" required maxlength="255" value="{{old('clanskiBroj')}}">
-        <br>
+        <!--Članski broj: <input type="text" name="clanskiBroj" required maxlength="255" value="{{old('clanskiBroj')}}">
+        <br>-->
         <button type="submit">Dodaj novog člana</button>
     </form>
 <p><a href="{{route('clanovi.index')}}">Vratite se na popis članova</a></p>

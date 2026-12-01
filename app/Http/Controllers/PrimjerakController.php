@@ -58,7 +58,7 @@ class PrimjerakController extends Controller
 
     public function destroy(Primjerak $primjerak): RedirectResponse
     {#$primjerak->posudba()->whereNull('datumPovrata')->exists()
-        if(primjerak->posudba()->exists())#$)onda ne možemo obrisati primjerke koji su ikada imali posudbu
+        if($primjerak->posudba()->exists())#$)onda ne možemo obrisati primjerke koji su ikada imali posudbu
             {
                 return redirect()->route('knjige.show', $primjerak->knjiga_id);
                 #return back()->with('greska','Primjerak je trenutno posuđen!');

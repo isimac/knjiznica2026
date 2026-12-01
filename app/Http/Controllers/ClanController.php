@@ -7,6 +7,7 @@ use App\Models\Clan;
 use Illuminate\View\View;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 
 class ClanController extends Controller
 {
@@ -27,12 +28,18 @@ class ClanController extends Controller
             'ime'=> 'required|string|max:255',
             'prezime' => 'required|string|max:255',
             'brojMobitela' =>'required|string|max:255',
-            'email' =>'nullable|email|max:255',
-            'clanskiBroj' =>['required', 'string', 'max:255', Rule::unique('clan', 'clanskiBroj')]
+            'email' =>'nullable|email|max:255'
+            #'clanskiBroj' =>['required', 'string', 'max:255', Rule::unique('clan', 'clanskiBroj')]
         ]);
         $podaci['email'] = $podaci['email'] ?? null;
-
-        Clan::create($podaci);
+        
+        #Clan::create($podaci);
+        #radimo transakciju jer se rade 2 upita za kreiranje člana, preko forme i automatski
+        DB::transaction(function () use ($podaci){
+            $clan = Clan::create($podaci);
+            $clan->clanskiBroj = $clan->id."/".date('Y');
+            $clan->save();
+        });
 
         return redirect()->route('clanovi.index')->with('uspjeh', 'Član je uspješno nadodan');
     }

@@ -6,6 +6,7 @@ use App\Http\Controllers\PrimjerakController;
 use App\Http\Controllers\ClanController;
 use App\Http\Controllers\PosudbaController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\StatistikaController;
 
 Route::middleware('auth')->group(function ()#samo za logirane
 {
@@ -46,6 +47,8 @@ Route::middleware('auth')->group(function ()#samo za logirane
     Route::get('/posudbe/povijest', [PosudbaController::class, 'povijest'])->name('posudbe.povijest');
     Route::get('/posudbe/zakasnjele', [PosudbaController::class, 'zakasnjele'])->name('posudbe.zakasnjele');
     Route::delete('/posudbe/{posudba}', [PosudbaController::class, 'destroy'])->name('posudbe.destroy');
+
+    Route::get('/statistika', [StatistikaController::class, 'index'])->name('statistika');
 });
 
 

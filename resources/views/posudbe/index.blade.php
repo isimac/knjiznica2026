@@ -33,6 +33,7 @@
                 <th>Akcije</th>
                 <th>Iznos zakasnine</th>
                 <th>Brisanje</th>
+                <th>Rok povrata</th>
             </tr>
         </thead>
         <tbody>
@@ -64,6 +65,7 @@
                         <button type="submit" onsubmit="return confirm('Želite li obrisati knjigu?');">Obriši</button>
                     </form>
                 </td>
+                <td>{{$posudba->rokPovrata()->format('d.m.Y.')}}</td>
             </tr>
             @empty
             <tr>
