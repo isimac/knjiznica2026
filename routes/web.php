@@ -7,6 +7,7 @@ use App\Http\Controllers\ClanController;
 use App\Http\Controllers\PosudbaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StatistikaController;
+use App\Http\Controllers\IzvjestajController;
 
 Route::middleware('auth')->group(function ()#samo za logirane
 {
@@ -49,6 +50,10 @@ Route::middleware('auth')->group(function ()#samo za logirane
     Route::delete('/posudbe/{posudba}', [PosudbaController::class, 'destroy'])->name('posudbe.destroy');
 
     Route::get('/statistika', [StatistikaController::class, 'index'])->name('statistika');
+
+    Route::get('/innerjoin', [IzvjestajController::class, 'innerJoin'])->name('izvjestaj.inner');
+    Route::get('/leftjoin', [IzvjestajController::class, 'leftJoin'])->name('izvjestaj.left');
+    Route::get('/crossjoin', [IzvjestajController::class, 'crossJoin'])->name('izvjestaj.cross');
 });
 
 
