@@ -7,7 +7,7 @@
 </head>
 <body>
 
-    <h1>Prijava - IS KNJIŽNICA</h1>
+    <h1>Prijava - INFORMACIJSKI SUSTAV KNJIŽNICA</h1>
 
     @if(session('uspjeh'))
         <p>{{session('uspjeh')}}</p>
